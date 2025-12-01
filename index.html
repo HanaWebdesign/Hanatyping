@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミニタイピングゲーム</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    #word { font-size: 32px; margin-bottom: 20px; }
+    #result { margin-top: 10px; height: 1.5em; }
+  </style>
+</head>
+<body>
+  <h1>タイピングゲーム</h1>
+  <div id="word"></div>
+  <input id="input" type="text" autocomplete="off" />
+  <div id="result"></div>
+  <div>スコア：<span id="score">0</span></div>
+
+  <script>
+    const words = ["apple", "banana", "cat", "hello", ,"Kaito","Rukio", "Ryota"]; // 好きに増やせる
+    let currentIndex = 0;
+    let score = 0;
+
+    const wordEl = document.getElementById("word");
+    const inputEl = document.getElementById("input");
+    const resultEl = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+
+    function setWord() {
+      const w = words[Math.floor(Math.random() * words.length)];
+      wordEl.textContent = w;
+      inputEl.value = "";
+      inputEl.focus();
+    }
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const typed = inputEl.value;
+        const target = wordEl.textContent;
+        if (typed === target) {
+          resultEl.textContent = "⭕ 正解！";
+          score++;
+          scoreEl.textContent = score;
+        } else {
+          resultEl.textContent = "❌ ちがう…";
+        }
+        setTimeout(() => {
+          resultEl.textContent = "";
+          setWord();
+        }, 500);
+      }
+    });
+
+    // 最初の単語をセット
+    setWord();
+  </script>
+  <style>
+  body { 
+    font-family: sans-serif; 
+    text-align: center; 
+    margin: 50px auto; 
+    padding: 0 20px; /* スマホの左右余白 */
+    max-width: 600px; /* 中央に寄せる */
+  }
+
+  #word { 
+    font-size: 32px; 
+    margin-bottom: 20px; 
+    word-wrap: break-word;
+  }
+
+  #input {
+    font-size: 20px;
+    padding: 8px 12px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* ----------- スマホ用調整 ------------- */
+  @media (max-width: 480px) {
+    body {
+      margin-top: 30px;
+    }
+
+    #word {
+      font-size: 24px;
+    }
+
+    #input {
+      font-size: 18px;
+      width: 90%;
+    }
+  }
+</style>
+
+</body>
+</html>
